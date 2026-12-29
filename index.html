@@ -6,7 +6,16 @@
   <title>Yujie Zhang | Robotics and Computer Vision Portfolio</title>
   <meta name="description" content="Yujie Zhang's personal portfolio in robotics, computer vision, medical robotics, and 3D reconstruction." />
   <link rel="stylesheet" href="style.css" />
-</head>
+<style>
+.ra-flow{margin:20px 0 14px;padding:18px;background:var(--bg-alt);border-radius:12px}
+.ra-flow h4{margin:15px 0 7px;color:var(--primary-dark);font-size:.9rem}
+.ra-flow p{font-size:.88rem;margin:7px 0;color:var(--text)}
+.ra-row{display:flex;align-items:center;gap:7px;font-size:.88rem;text-align:center}
+.ra-row div{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px;align-self:stretch;display:grid;place-items:center}
+.ra-row span{color:var(--primary)}
+.ra-paper{display:inline-block;color:var(--primary-dark);font-weight:600;padding:8px 0}
+@media(max-width:680px){.ra-row{flex-direction:column;gap:2px}.ra-row span{transform:rotate(90deg);line-height:1.2}.ra-flow{padding:12px}}
+</style></head>
 <body>
 
   <nav class="navbar">
@@ -26,8 +35,8 @@
   <header class="hero">
     <div class="hero-content">
       <h1>Yujie Zhang <span class="en-name">Prenda</span></h1>
-      <p class="hero-subtitle">M.S. Candidate in Mechanical Engineering, Johns Hopkins University</p>
-      <p class="hero-tagline">Robotics | Computer Vision | Medical Devices | Intelligent Control</p>
+      <p class="hero-subtitle">M.S. in Mechanical Engineering, Johns Hopkins University</p>
+      <p class="hero-tagline">Robotics | Computer Vision | Surgical Robotics</p>
       <div class="hero-actions">
         <a href="mailto:prenda.zhang@gmail.com" class="btn btn-primary">Email Me</a>
         <a href="https://www.linkedin.com/in/yzhang312" target="_blank" class="btn btn-outline">LinkedIn</a>
@@ -46,8 +55,8 @@
           <div class="about-layout">
             <div class="about-text">
               <p>
-                I am a Mechanical Engineering master's student at Johns Hopkins University, focused on robotics,
-                computer vision, intelligent control, and medical robotic systems. My work sits at the intersection
+                I hold a master’s degree in mechanical engineering from Johns Hopkins University. I focus on robotics,
+                computer vision, and surgical robotic systems. My work sits at the intersection
                 of perception, automation, and hardware-aware software engineering.
               </p>
               <p>
@@ -76,11 +85,11 @@
           <div class="timeline-item card">
             <div class="timeline-header">
               <h3>Johns Hopkins University</h3>
-              <span class="timeline-date">M.S. Candidate</span>
+              <span class="timeline-date">Sep 2024 – Sep 2026</span>
             </div>
             <p class="timeline-org">Mechanical Engineering</p>
             <ul>
-              <li>Focus areas: robotics, computer vision, medical robotics, intelligent control, and computer-integrated surgery.</li>
+              <li>Focus areas: robotics, computer vision, surgical robotics and computer-integrated surgery.</li>
               <li>Relevant work includes FBG needle shape sensing, stereo vision validation, robot automation, and 3D reconstruction.</li>
             </ul>
           </div>
@@ -95,16 +104,49 @@
 
           <div class="timeline-item card">
             <div class="timeline-header">
-              <h3>Software Engineering Intern | Hugo Surgical Robotic System</h3>
-              <span class="timeline-date">Jan 2026 - Present</span>
+              <h3>Software Engineer · Hugo Surgical Robotics</h3>
+              <span class="timeline-date">Jan – Jul 2026</span>
             </div>
-            <p class="timeline-org">Medtronic, North Haven, CT</p>
+            <p class="timeline-org">Medtronic · North Haven, CT</p>
             <ul>
-              <li>Develop automation tools across QNX, Linux, and Windows to support surgical robotic system deployment and field service workflows.</li>
-              <li>Build validation utilities for software upgrades, image deployment, peripheral checks, and CyberArk-based authentication workflows.</li>
-              <li>Contribute to LLM-assisted change impact analysis by extracting code diffs, structuring inputs, and evaluating model outputs against benchmark answers.</li>
-              <li>Create Python-based evaluation tooling to compare AI-generated analysis with expected results and improve reliability of engineering review workflows.</li>
+              <li>Built deployment and field service tools across QNX, Linux and Windows to monitor peripherals, automate authentication and check system configurations.</li>
+              <li>Independently developed an MCP tool that links project IDs to release documents, checks compliance status and records the results for release reviews.</li>
+              <li>Helped verify tools for robotic arm brake regeneration, IDU electronic release and console video scaler firmware updates. Checked device states, mechanical positions and firmware checksums against test procedures.</li>
+              <li>Developed a reliability framework for the Hugo change impact assistant. Built a 30-question benchmark with repository-based reference answers and scoring criteria, implemented an offline LLM evaluator and added numeric checks to the live query pipeline.</li>
             </ul>
+            <figure class="ra-flow">
+              <figcaption>
+              <strong>Hugo change analysis · ReAct workflow</strong>
+              </figcaption>
+              <h4>Team system · Query and response</h4>
+              <div class="ra-row">
+                <div>Question + tool schemas</div>
+                <span aria-hidden="true">→</span>
+                <div>Model selects function and arguments</div>
+                <span aria-hidden="true">→</span>
+                <div>Python queries change data</div>
+              </div>
+              <p>↶ Results return to the model. It requests more evidence as needed, then drafts an answer.</p>
+              <h4>My work · Live numeric verification</h4>
+              <div class="ra-row">
+                <div>Extract numeric claims</div>
+                <span aria-hidden="true">→</span>
+                <div>Check against tool results</div>
+                <span aria-hidden="true">→</span>
+                <div>Supported → deliver answer</div>
+              </div>
+              <p>Unsupported values → request one revision → recheck, record remaining issues and return the answer.</p>
+              <h4>My work · Offline evaluation</h4>
+              <div class="ra-row">
+                <div>Answers to 30 questions</div>
+                <span aria-hidden="true">→</span>
+                <div>Score against references and rubric</div>
+                <span aria-hidden="true">→</span>
+                <div>Identify errors and evidence gaps</div>
+              </div>
+            </figure>
+            <a class="ra-paper" href="docs/Yujie-Zhang-Thesis-2026.pdf" target="_blank" rel="noopener">Read my master’s thesis ↗ <small>PDF · 38 pages</small>
+            </a>
           </div>
 
           <div class="timeline-item card">
@@ -146,7 +188,10 @@
               <h3>Part-Level Affordance Learning for Robotic Manipulation</h3>
               <span class="timeline-date">Aug 2025 - Dec 2025</span>
             </div>
-            <p class="timeline-org">Project Member</p>
+            <p class="timeline-org">
+              Project Member |
+              <a href="docs/CV_final_report.pdf" target="_blank">Project Report</a>
+            </p>
             <ul>
               <li>Worked on part-level affordance understanding for robotic manipulation using the PartNet-Mobility dataset.</li>
               <li>Built a Blender Python data generation pipeline for standardized 3D object processing, multi-view rendering, RGB image generation, and semantic part mask creation.</li>
